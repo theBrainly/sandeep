@@ -5,6 +5,7 @@
 @tailwind utilities;
 
 @layer base {
+
   /* Dark Theme (Default) */
   :root,
   .dark {
@@ -59,50 +60,51 @@
     --sidebar-ring: 45 100% 50%;
   }
 
-  /* Light Theme (kree8.studio inspired) */
+  /* Light Theme - 3 Color Rule: Light Blue + Black + Navy Blue */
   .light {
-    --background: 0 0% 97%;
-    --foreground: 0 0% 10%;
+    /* #D6E3F8 - Dominant (Background) - Light Blue */
+    --background: 217 68% 91%;
+    --card: 217 60% 95%;
+    --popover: 217 60% 95%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 10%;
+    /* Black - Secondary (Text & Contrast) */
+    --foreground: 210 50% 10%;
+    --card-foreground: 210 50% 10%;
+    --popover-foreground: 210 50% 10%;
+    --secondary-foreground: 210 50% 10%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 10%;
-
-    --primary: 45 100% 45%;
+    /* #094d92 - Accent (CTAs, Highlights, Bnuttons) - Navy Blue */
+    --primary: 210 88% 30%;
     --primary-foreground: 0 0% 100%;
-
-    --secondary: 0 0% 93%;
-    --secondary-foreground: 0 0% 10%;
-
-    --muted: 0 0% 90%;
-    --muted-foreground: 0 0% 45%;
-
-    --accent: 45 100% 45%;
+    --accent: 210 88% 30%;
     --accent-foreground: 0 0% 100%;
+    --ring: 210 88% 30%;
+
+    /* Supporting blues */
+    --secondary: 217 50% 88%;
+    --muted: 217 40% 85%;
+    --muted-foreground: 210 30% 40%;
+    --border: 217 40% 82%;
+    --input: 217 40% 85%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 88%;
-    --input: 0 0% 88%;
-    --ring: 45 100% 45%;
-
     --radius: 0.5rem;
 
-    /* Custom tokens - Light */
-    --hero-overlay: linear-gradient(135deg, hsla(0, 0%, 100%, 0.7) 0%, hsla(0, 0%, 100%, 0.4) 100%);
-    --card-gradient: linear-gradient(180deg, hsla(0, 0%, 100%, 1) 0%, hsla(0, 0%, 97%, 1) 100%);
-    --glow-primary: 0 0 30px hsla(45, 100%, 50%, 0.2);
-    --text-gradient: linear-gradient(90deg, hsl(45, 100%, 40%) 0%, hsl(35, 100%, 50%) 100%);
-    --dot-opacity: 0.08;
-    --ambient-glow: hsla(220, 100%, 60%, 0.08);
-    --glass-bg: hsla(0, 0%, 100%, 0.85);
-    --glass-border: hsla(0, 0%, 0%, 0.08);
-    --shadow-color: rgba(0, 0, 0, 0.08);
+    /* Custom tokens - Light (Navy Blue Accent) */
+    --hero-overlay: linear-gradient(135deg, hsla(217, 68%, 91%, 0.95) 0%, hsla(217, 68%, 91%, 0.85) 100%);
+    --card-gradient: linear-gradient(180deg, hsla(217, 60%, 95%, 1) 0%, hsla(217, 50%, 92%, 1) 100%);
+    --glow-primary: 0 0 40px hsla(210, 88%, 30%, 0.2);
+    --text-gradient: linear-gradient(90deg, hsl(210, 88%, 28%) 0%, hsl(210, 75%, 45%) 100%);
+    --dot-opacity: 0.06;
+    --ambient-glow: hsla(210, 88%, 40%, 0.1);
+    --glass-bg: hsla(217, 60%, 93%, 0.95);
+    --glass-border: hsla(210, 50%, 50%, 0.12);
+    --shadow-color: rgba(9, 77, 146, 0.08);
 
-    --sidebar-background: 0 0% 100%;
+    /* Sidebar - follows theme */
+    --sidebar-background: 217 60% 93%;
     --sidebar-foreground: 0 0% 10%;
     --sidebar-primary: 45 100% 45%;
     --sidebar-primary-foreground: 0 0% 100%;
@@ -122,7 +124,12 @@
     @apply bg-background text-foreground font-body antialiased transition-colors duration-500;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-heading font-bold tracking-tight;
   }
 }
@@ -210,7 +217,9 @@ html {
 }
 
 /* Theme transition for all elements */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   transition-property: background-color, border-color, color, fill, stroke, box-shadow;
   transition-timing-function: ease-out;
   transition-duration: 300ms;

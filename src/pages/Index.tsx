@@ -5,10 +5,15 @@ import PortfolioSection from "@/components/PortfolioSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
+import ThreeBackground from "@/components/ThreeBackground";
+
+
+import SectionReveal from "@/components/SectionReveal";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background relative">
+    <div className="min-h-screen bg-background/80 relative">
+      <ThreeBackground />
       {/* Subtle dot grid background */}
       <div
         className="fixed inset-0 pointer-events-none z-0"
@@ -28,10 +33,18 @@ const Index = () => {
       <Header />
       <main className="relative z-10">
         <HeroSection />
-        <ServicesSection />
-        <PortfolioSection />
-        <TestimonialsSection />
-        <CTASection />
+        <SectionReveal>
+          <ServicesSection />
+        </SectionReveal>
+        <SectionReveal>
+          <PortfolioSection />
+        </SectionReveal>
+        <SectionReveal>
+          <TestimonialsSection />
+        </SectionReveal>
+        <SectionReveal>
+          <CTASection />
+        </SectionReveal>
       </main>
       <Footer />
     </div>
@@ -39,3 +52,4 @@ const Index = () => {
 };
 
 export default Index;
+

@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+import anime from "animejs";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -38,6 +40,8 @@ const contactInfo = [
 ];
 
 const ContactPage = () => {
+    const formRef = useRef<HTMLFormElement>(null);
+
     const form = useForm<FormData>({
         resolver: zodResolver(formSchema),
         defaultValues: {
@@ -48,6 +52,19 @@ const ContactPage = () => {
             message: "",
         },
     });
+
+    useEffect(() => {
+        if (!formRef.current) return;
+
+        anime({
+            targets: formRef.current.querySelectorAll('.form-item-animate'),
+            translateY: [20, 0],
+            opacity: [0, 1],
+            delay: anime.stagger(100),
+            easing: 'easeOutQuad',
+            duration: 800
+        });
+    }, []);
 
     const onSubmit = (data: FormData) => {
         console.log("Form submitted:", data);
@@ -61,7 +78,7 @@ const ContactPage = () => {
             <div
                 className="fixed inset-0 pointer-events-none"
                 style={{
-                    backgroundImage: `radial-gradient(circle, hsl(var(--foreground)) 1px, transparent 1px)`,
+                    backgroundImage: `radial - gradient(circle, hsl(var(--foreground)) 1px, transparent 1px)`,
                     backgroundSize: "32px 32px",
                     opacity: "var(--dot-opacity)",
                 }}
@@ -117,13 +134,13 @@ const ContactPage = () => {
                                 </div>
 
                                 <Form {...form}>
-                                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                                    <form ref={formRef} onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                                         <div className="grid sm:grid-cols-2 gap-6">
                                             <FormField
                                                 control={form.control}
                                                 name="name"
                                                 render={({ field }) => (
-                                                    <FormItem>
+                                                    <FormItem className="form-item-animate">
                                                         <FormLabel className="text-foreground">Full Name</FormLabel>
                                                         <FormControl>
                                                             <Input
@@ -140,7 +157,7 @@ const ContactPage = () => {
                                                 control={form.control}
                                                 name="email"
                                                 render={({ field }) => (
-                                                    <FormItem>
+                                                    <FormItem className="form-item-animate">
                                                         <FormLabel className="text-foreground">Email</FormLabel>
                                                         <FormControl>
                                                             <Input
@@ -161,7 +178,7 @@ const ContactPage = () => {
                                                 control={form.control}
                                                 name="phone"
                                                 render={({ field }) => (
-                                                    <FormItem>
+                                                    <FormItem className="form-item-animate">
                                                         <FormLabel className="text-foreground">Phone</FormLabel>
                                                         <FormControl>
                                                             <Input
@@ -178,7 +195,7 @@ const ContactPage = () => {
                                                 control={form.control}
                                                 name="projectType"
                                                 render={({ field }) => (
-                                                    <FormItem>
+                                                    <FormItem className="form-item-animate">
                                                         <FormLabel className="text-foreground">Service</FormLabel>
                                                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                                                             <FormControl>
@@ -204,7 +221,7 @@ const ContactPage = () => {
                                             control={form.control}
                                             name="message"
                                             render={({ field }) => (
-                                                <FormItem>
+                                                <FormItem className="form-item-animate">
                                                     <FormLabel className="text-foreground">Project Details</FormLabel>
                                                     <FormControl>
                                                         <Textarea
@@ -218,10 +235,12 @@ const ContactPage = () => {
                                             )}
                                         />
 
-                                        <Button type="submit" size="lg" className="w-full sm:w-auto rounded-full px-8">
-                                            Send Message
-                                            <Send className="w-4 h-4 ml-2" />
-                                        </Button>
+                                        <div className="form-item-animate">
+                                            <Button type="submit" size="lg" className="w-full sm:w-auto rounded-full px-8">
+                                                Send Message
+                                                <Send className="w-4 h-4 ml-2" />
+                                            </Button>
+                                        </div>
                                     </form>
                                 </Form>
                             </div>
@@ -262,7 +281,7 @@ const ContactPage = () => {
                                 <div
                                     className="absolute inset-0 opacity-10 rounded-[2rem]"
                                     style={{
-                                        backgroundImage: `radial-gradient(circle, white 1px, transparent 1px)`,
+                                        backgroundImage: `radial - gradient(circle, white 1px, transparent 1px)`,
                                         backgroundSize: "20px 20px",
                                     }}
                                 />

@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { useSpring, animated } from "react-spring";
 import { useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -52,21 +53,35 @@ const ProjectCard = ({ project, index, onClick }: {
     onClick: () => void;
 }) => {
     const { ref, isVisible } = useScrollReveal();
+    const [hovered, setHovered] = useState(false);
+
+    const springProps = useSpring({
+        scale: hovered ? 1.05 : 1,
+        y: hovered ? -10 : 0,
+        config: { mass: 1, tension: 280, friction: 60 }
+    });
 
     return (
-        <div
+        <animated.div
             ref={ref}
-            className={`group relative overflow-hidden rounded-2xl cursor-pointer transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            className={`group relative overflow-hidden rounded-2xl cursor-pointer ${isVisible ? "opacity-100" : "opacity-0 translate-y-8"
                 }`}
-            style={{ transitionDelay: `${(index % 3) * 100}ms` }}
+            style={{
+                ...springProps,
+                transition: "opacity 0.7s ease-out, transform 0.7s ease-out", // Keep fade-in transition
+                transitionDelay: `${(index % 3) * 100}ms`
+            }}
             onClick={onClick}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
         >
             {/* Image */}
             <div className="aspect-[4/3] overflow-hidden">
                 <img
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="w-full h-full object-cover transition-transform duration-700"
+                // removed group-hover:scale-110 since parent scales
                 />
             </div>
 
@@ -85,7 +100,7 @@ const ProjectCard = ({ project, index, onClick }: {
 
             {/* Border glow on hover */}
             <div className="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-primary/30 transition-colors duration-500" />
-        </div>
+        </animated.div>
     );
 };
 
@@ -149,8 +164,8 @@ const PortfolioPage = () => {
                                 key={category}
                                 onClick={() => setActiveCategory(category)}
                                 className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${activeCategory === category
-                                        ? "bg-primary text-primary-foreground"
-                                        : "bg-secondary text-muted-foreground hover:text-foreground hover:bg-secondary/80"
+                                    ? "bg-primary text-primary-foreground"
+                                    : "bg-secondary text-muted-foreground hover:text-foreground hover:bg-secondary/80"
                                     }`}
                             >
                                 {category}
