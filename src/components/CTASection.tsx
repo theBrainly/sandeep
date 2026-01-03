@@ -6,8 +6,8 @@ import { ArrowRight, CheckCircle } from "lucide-react";
 const benefits = [
   "Photorealistic Quality",
   "Fast Turnaround",
-  "100+ Clients",
-  "10+ Years Experience",
+  "20+ Clients",
+  "5+ Years Experience",
 ];
 
 const CTASection = () => {

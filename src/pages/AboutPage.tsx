@@ -3,36 +3,31 @@ import { useState, useRef, useEffect } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Users, Award, Building, Clock, ArrowRight, CheckCircle } from "lucide-react";
+import { Users, Award, Building, Clock, ArrowRight, CheckCircle, Mail, Phone, MapPin } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 
 const stats = [
-    { icon: Users, value: "100+", label: "Happy Clients" },
-    { icon: Building, value: "500+", label: "Projects Completed" },
-    { icon: Award, value: "10+", label: "Years Experience" },
-    { icon: Clock, value: "24/7", label: "Support" },
+    { icon: Users, value: "20+", label: "Happy Clients" },
+    { icon: Building, value: "50+", label: "Projects Completed" },
+    { icon: Award, value: "5+", label: "Years Experience" },
+    { icon: Clock, value: "24x7", label: "Support" },
 ];
 
 const teamMembers = [
     {
         name: "Sandeep Kumar",
         role: "Founder & Lead 3D Artist",
-        description: "With over 10 years of experience in architectural visualization.",
+        description: "Visionary leader with a passion for photorealistic architectural visualization.",
     },
     {
-        name: "Arun Sharma",
-        role: "Senior 3D Modeler",
-        description: "Specializing in complex architectural modeling and texturing.",
+        name: "Akash Sharma",
+        role: "Senior 3D Artist",
+        description: "Expert in lighting and texturing, bringing scenes to life with detail.",
     },
     {
-        name: "Priya Patel",
-        role: "Interior Visualization",
-        description: "Expert in creating stunning interior renders.",
-    },
-    {
-        name: "Vikram Singh",
-        role: "Animation Director",
-        description: "Creates immersive walkthrough animations.",
+        name: "Kuldeep Kumar",
+        role: "3D Modeler",
+        description: "Specialist in complex modeling and structural accuracy.",
     },
 ];
 
@@ -104,7 +99,7 @@ const AboutPage = () => {
                         </h1>
 
                         <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                            Transforming architectural dreams into stunning visual reality since 2014.
+                            Transforming architectural dreams into stunning visual reality since 2020.
                             We're passionate about bringing your vision to life.
                         </p>
                     </div>
@@ -122,12 +117,12 @@ const AboutPage = () => {
                                 Our Story
                             </span>
                             <h2 className="text-4xl lg:text-5xl font-heading font-bold text-foreground leading-tight">
-                                A Decade of
+                                5+ Years of
                                 <span className="text-primary"> Excellence</span>
                             </h2>
                             <div className="space-y-4 text-muted-foreground leading-relaxed">
                                 <p>
-                                    Sandeep 3D Modeling was founded with a simple mission: to help architects,
+                                    Sandeep 3D Modeling was founded in 2020 with a simple mission: to help architects,
                                     developers, and designers communicate their vision through stunning 3D visualizations.
                                 </p>
                                 <p>
@@ -166,7 +161,7 @@ const AboutPage = () => {
                                     border: "1px solid var(--glass-border)",
                                 }}
                             >
-                                <span className="text-4xl font-heading font-bold text-primary">10+</span>
+                                <span className="text-4xl font-heading font-bold text-primary">5+</span>
                                 <span className="block text-sm text-muted-foreground">Years Experience</span>
                             </div>
                         </div>
@@ -224,6 +219,70 @@ const AboutPage = () => {
                                 <p className="text-muted-foreground text-sm">{member.description}</p>
                             </div>
                         ))}
+                    </div>
+                </section>
+
+                {/* Contact Information */}
+                <section className="container mx-auto px-4 mb-32">
+                    <div className="bg-secondary/20 rounded-[2.5rem] p-8 md:p-12 border border-border/50 backdrop-blur-sm">
+                        <div className="text-center mb-12">
+                            <span className="text-xs font-medium text-primary/60 tracking-[0.3em] uppercase">
+                                Get In Touch
+                            </span>
+                            <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mt-2">
+                                Contact <span className="text-primary">Information</span>
+                            </h2>
+                        </div>
+
+                        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                            <div className="flex flex-col items-center text-center space-y-4">
+                                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                    <Mail className="w-6 h-6" />
+                                </div>
+                                <div>
+                                    <h3 className="font-medium text-foreground mb-1">Email Us</h3>
+                                    <a href="mailto:sandeep3d.studio@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">
+                                        sandeep3d.studio@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div className="flex flex-col items-center text-center space-y-4">
+                                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                    <Phone className="w-6 h-6" />
+                                </div>
+                                <div>
+                                    <h3 className="font-medium text-foreground mb-1">Call Us</h3>
+                                    <a href="tel:7048917199" className="text-muted-foreground hover:text-primary transition-colors">
+                                        +91 7048917199
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div className="flex flex-col items-center text-center space-y-4">
+                                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                    <MapPin className="w-6 h-6" />
+                                </div>
+                                <div>
+                                    <h3 className="font-medium text-foreground mb-1">Visit Us</h3>
+                                    <p className="text-muted-foreground max-w-[200px]">
+                                        B163, sec63A, Noida, Gautam Buddha Nagar, UP, 201309
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="flex flex-col items-center text-center space-y-4">
+                                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                    <Clock className="w-6 h-6" />
+                                </div>
+                                <div>
+                                    <h3 className="font-medium text-foreground mb-1">Working Hours</h3>
+                                    <p className="text-muted-foreground">
+                                        Mon to Sat:<br />10am to 5pm
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
 

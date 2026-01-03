@@ -135,15 +135,15 @@ const Footer = () => {
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
                   <Mail className="w-4 h-4 text-primary mt-1 shrink-0" />
-                  <span className="text-muted-foreground text-sm">info@sandeep3d.com</span>
+                  <span className="text-muted-foreground text-sm">sandeep3d.studio@gmail.com</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Phone className="w-4 h-4 text-primary mt-1 shrink-0" />
-                  <span className="text-muted-foreground text-sm">+91 98765 43210</span>
+                  <span className="text-muted-foreground text-sm">+91 7048917199</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-primary mt-1 shrink-0" />
-                  <span className="text-muted-foreground text-sm">New Delhi, India</span>
+                  <span className="text-muted-foreground text-sm">Noida, UP, India</span>
                 </li>
               </ul>
             </div>

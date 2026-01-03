@@ -33,10 +33,10 @@ const projectTypes = [
 ];
 
 const contactInfo = [
-    { icon: Mail, label: "Email", value: "info@sandeep3d.com" },
-    { icon: Phone, label: "Phone", value: "+91 98765 43210" },
-    { icon: MapPin, label: "Location", value: "New Delhi, India" },
-    { icon: Clock, label: "Hours", value: "Mon - Sat: 9AM - 6PM" },
+    { icon: Mail, label: "Email", value: "sandeep3d.studio@gmail.com" },
+    { icon: Phone, label: "Phone", value: "+91 7048917199" },
+    { icon: MapPin, label: "Location", value: "B163, sec63A, Noida, Gautam Buddha Nagar, UP, 201309" },
+    { icon: Clock, label: "Hours", value: "Mon - Sat: 10am - 5pm" },
 ];
 
 const ContactPage = () => {
@@ -67,7 +67,6 @@ const ContactPage = () => {
     }, []);
 
     const onSubmit = (data: FormData) => {
-        console.log("Form submitted:", data);
         toast.success("Thank you! We'll get back to you within 24 hours.");
         form.reset();
     };
@@ -296,7 +295,7 @@ const ContactPage = () => {
                                     className="rounded-full border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
                                 >
                                     <Phone className="w-4 h-4 mr-2" />
-                                    +91 98765 43210
+                                    +91 7048917199
                                 </Button>
                             </div>
                         </div>

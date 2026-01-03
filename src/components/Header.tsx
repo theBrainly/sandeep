@@ -87,8 +87,8 @@ const Header = () => {
                   key={item.label}
                   onClick={() => handleNavClick(item.href)}
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${isActive(item.href)
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
                     }`}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
@@ -243,8 +243,8 @@ const Header = () => {
                     key={item.label}
                     onClick={() => handleNavClick(item.href)}
                     className={`group flex items-center gap-4 p-4 rounded-2xl transition-all duration-300 ${isActive(item.href)
-                        ? "bg-primary"
-                        : "hover:bg-secondary/50"
+                      ? "bg-primary"
+                      : "hover:bg-secondary/50"
                       }`}
                     initial={{ opacity: 0, x: 50 }}
                     animate={{ opacity: 1, x: 0 }}

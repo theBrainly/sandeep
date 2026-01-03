@@ -139,8 +139,8 @@ const HeroSection = () => {
             className="flex flex-wrap items-center justify-center gap-8 md:gap-16 pt-12"
           >
             {[
-              { value: "150+", label: "Projects" },
-              { value: "50+", label: "Clients" },
+              { value: "50+", label: "Projects" },
+              { value: "20+", label: "Clients" },
               { value: "5+", label: "Years" },
             ].map((stat, index) => (
               <motion.div

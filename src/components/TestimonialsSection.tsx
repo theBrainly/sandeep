@@ -5,13 +5,13 @@ import { staggerContainer, staggerItem } from "@/lib/animations";
 const testimonials = [
   {
     quote: "We've been doing business with Sandeep 3D for several years now. They are the best in their domain and I would recommend them to anyone who needs this kind of service.",
-    author: "T. Singh",
-    role: "Real Estate Developer",
+    author: "Ramyatan Pandit",
+    role: "Proprietor, Sandeep Construction",
   },
   {
     quote: "Sandeep 3D is one of the most valuable parts of my design business. They bring my presentations to another level of excellence. Dependable, affordable, and always on trend.",
-    author: "Heather Nicole",
-    role: "Interior Designer",
+    author: "Ar. Avinash Shinde",
+    role: "Founder, Spacescape",
   },
 ];
 
